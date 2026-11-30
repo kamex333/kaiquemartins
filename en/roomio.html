@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roomio — Case study · Kaique Martins</title>
+<meta name="description" content="Roomio case study: an app for booking a place to stay tonight. From research to a usability test with 4 people, and what changed afterward.">
+<meta property="og:title" content="Roomio — Case study · Kaique Martins">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Roomio case study: an app for booking a place to stay tonight. From research to a usability test with 4 people, and what changed afterward.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#F7F6F2}
+a{color:#111111}a:hover{color:#22684F}
+@media (max-width:640px){
+[style*="max-width: 1200px"]{padding-left:20px!important;padding-right:20px!important}
+[style*="minmax("]{grid-template-columns:minmax(0,1fr)!important}
+[style*="gap: 56px"]{gap:28px!important}
+}
+@media (max-width:640px){
+section>div[style*="padding: 72px 32px 0"]{padding-top:48px!important;gap:32px!important}
+section>div[style*="padding: 72px 32px 0"]>div:first-child{padding-bottom:0!important}
+[style*="padding: 128px 32px"],[style*="padding: 112px 32px"]{padding-top:80px!important}
+section[aria-label="Summary"]>div>div{padding:28px 24px!important}
+section[aria-label="Summary"]>div>div:first-child{border-right:0!important;border-bottom:1px solid #E4E2DC}
+[style*="minmax(200px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 12px!important}
+[style*="minmax(200px, 1fr)"] img{border-radius:18px!important}
+[style*="minmax(180px, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px!important}
+section[style*="margin-top: 128px; background: #0F3D32"]{margin-top:80px!important;padding:80px 20px!important}
+img[src$="roomio-filtros.png"]{max-width:260px!important;border-radius:28px!important}
+[style*="border-radius: 28px; padding: 40px"]{padding:28px 24px!important}
+section[style*="margin-top: 128px; background: #E6EFEB"]{margin-top:80px!important;padding:80px 20px!important}
+.ba{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.ba img{border-radius:18px!important}
+.tt{font-size:14px!important}
+.tt td,.tt th{padding:12px 10px!important}
+}
+</style>
+<link rel="stylesheet" href="../assets/motion/case-motion.css">
+<link rel="stylesheet" href="../assets/motion/roomio-carousel.css">
+<link rel="stylesheet" href="../assets/motion/next-case.css">
+<link rel="stylesheet" href="../assets/motion/toc.css">
+<link rel="alternate" hreflang="pt-BR" href="https://kamex333.github.io/kaiquemartins/roomio.html">
+<link rel="alternate" hreflang="en" href="https://kamex333.github.io/kaiquemartins/en/roomio.html">
+<link rel="stylesheet" href="../assets/i18n/lang.css">
+</head>
+<body>
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #111111; background: #F7F6F2; min-height: 100vh">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="index.html" style="text-decoration: none; font-weight: 500; padding: 12px 0; display: inline-flex; gap: 8px; align-items: center"><span aria-hidden="true">←</span> All projects</a>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="index.html" style="text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">kaique<span style="color: #3D2BFF">.</span>martins</a>
+<div class="lang" role="group" aria-label="Idioma / Language"><a href="../roomio.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="roomio.html" hreflang="en" lang="en" aria-current="true" title="English">EN</a></div>
+</div>
+</header>
+
+<section style="background: #0F3D32; color: #FAF8F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 28px; padding-bottom: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 12px">
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3F6E61">Case 01</span>
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3F6E61">Mobile app · iOS</span>
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3F6E61">Usability testing</span>
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3F6E61">2026</span>
+</div>
+<h1 style="margin: 0; font-size: clamp(56px, 8vw, 112px); font-weight: 600; letter-spacing: -0.05em; line-height: 0.92">Roomio</h1>
+<p style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; letter-spacing: -0.02em; max-width: 520px">A place to stay <span style="color: #F2A541">tonight</span>, with confidence from the first tap to the key in hand.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #CFE6DC; max-width: 520px">Roomio is an app for people who need to book accommodation at the last minute: find a trustworthy place in a few minutes, see the total price from the start and arrive without waiting in line at the front desk. In this case study, I walk through the full process, from research to usability testing.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #9CC9B8; max-width: 520px">The app was designed for the Brazilian market, so the screens are in Portuguese. Interface labels quoted in the text have been translated.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://claude.ai/artifact/QM7TncHc8zCCnpwK12ubtT" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #F2A541; color: #3D2606; text-decoration: none; font-weight: 600">Try the prototype <span aria-hidden="true">↗</span></a>
+<a href="https://www.figma.com/design/gba6MuHVNUkIxi2kQLlMQL/Roomio-%E2%80%94-App-de-reserva?node-id=237-2" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid #6E9C8E; color: #FAF8F4; text-decoration: none; font-weight: 600">View in Figma <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div style="display: flex; gap: 16px; justify-content: center; align-items: flex-end">
+<img src="../assets/v3/home.jpg" alt="Roomio home screen with the Where, When and Who search" style="width: 44%; max-width: 250px; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 30px 30px 0 0">
+<img src="../assets/v3/detalhe-topo.jpg" alt="Hotel details in Roomio" style="width: 48%; max-width: 280px; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 32px 32px 0 0">
+</div>
+</div>
+</section>
+
+<section aria-label="Summary" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; background: #FFFFFF; border: 1px solid #E4E2DC; border-top: 0; border-radius: 0 0 28px 28px; overflow: hidden">
+<div style="padding: 40px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid #E4E2DC">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #B4421E">The problem</span>
+<p style="margin: 0; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">Research showed that the hard part is not finding a hotel, but trusting what the platform shows.</p>
+<p style="margin: 0; color: #4A4944; line-height: 1.55">80% of travelers compare across more than one platform, the total price only appears at the end of the booking, and on arrival there are still forms to fill out and a line at the front desk.</p>
+</div>
+<div style="padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #22684F">The solution</span>
+<p style="margin: 0; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 500">An app that lets you book in 4 taps, shows the total price from the first card and sends the guest’s details to the hotel before arrival.</p>
+<p style="margin: 0; color: #4A4944; line-height: 1.55">On arrival, the guest just picks up the key. After a usability test with 4 participants, the experience was revised across 19 screens.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">The project and my role</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">From group work to leading it on my own</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">Discovery was done as a group with Laila Begulo, Marylene Guedes and Sarah Rothschild. From the research synthesis onward, I took the project on individually: product definition, interface, prototype and usability testing.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Phase 1 · Discovery</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">group</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #2E2D2A; line-height: 1.5">
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #22684F; font-weight: 700">✓</span><span>Refined the <strong style="font-weight: 600">problem statement</strong></span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #22684F; font-weight: 700">✓</span><span>Created the <strong style="font-weight: 600">quantitative survey</strong> (70 responses)</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #22684F; font-weight: 700">✓</span><span>Ran the <strong style="font-weight: 600">in-depth interview</strong> with Cleber, from script to analysis</span></li>
+</ul>
+</div>
+<div style="background: #0F3D32; color: #FAF8F4; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Phase 2 · From insight to product</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">individual</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; line-height: 1.5">
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #F2A541; font-weight: 700">✓</span><span>Research synthesis, value proposition and product brief</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #F2A541; font-weight: 700">✓</span><span>A 9-step guest journey and screen architecture</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #F2A541; font-weight: 700">✓</span><span>Visual direction: color palette, typography and icons</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #F2A541; font-weight: 700">✓</span><span>UI, design system and clickable prototype in Figma</span></li>
+<li style="display: flex; gap: 12px"><span aria-hidden="true" style="color: #F2A541; font-weight: 700">✓</span><span>Usability test with 4 people and the new version of the screens</span></li>
+</ul>
+<div style="margin-top: auto; border-top: 1px solid #3F6E61; padding-top: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">How I used AI</span>
+<p style="margin: 0; line-height: 1.5">I used Claude for the brief, the Figma file, the prototype and the test transcripts. The decisions were mine. <a href="#como-usei-ia" style="color: #F2A541">See how ↓</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 1 · Quantitative research</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">70 travelers, one clear pattern</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">Why is it so hard to decide where to sleep at the last minute? To answer that, I built an online survey, and then we ran in-depth interviews.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 80px; line-height: 0.9; color: #0F3D32">53%</span><span style="font-weight: 600">have booked accommodation on the same day</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 80px; line-height: 0.9; color: #0F3D32">74%</span><span style="font-weight: 600">travel more than 5 times a year</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 80px; line-height: 0.9; color: #B4421E">80%</span><span style="font-weight: 600">compare across more than one platform</span><span style="font-size: 15px; color: #4A4944; line-height: 1.5">The most revealing finding: there is no shortage of options, but there is a shortage of trust in what platforms show.</span></div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 2 · In-depth interviews</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">Three profiles, three ways to travel</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">We ran three semi-structured interviews with travelers from different profiles. I led the interview with Cleber from script to analysis, one of the richest stages of the project.</p>
+</div>
+<blockquote style="margin: 0; background: #E6EFEB; border-radius: 28px; padding: clamp(32px, 5vw, 56px); display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="font-size: 96px; line-height: 0.6; font-weight: 600; color: #22684F; height: 40px">“</span>
+<p style="margin: 0; font-size: clamp(30px, 4.4vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; color: #0F3D32; max-width: 900px">A total hidden behind the nightly rate <span style="color: #22684F; text-decoration: underline; text-decoration-color: #F2A541; text-decoration-thickness: 4px; text-underline-offset: 8px">feels like a trick.</span></p>
+<footer style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #2E2D2A"><span aria-hidden="true" style="width: 28px; height: 1px; background: #2E2D2A"></span>Cleber, engineer · interview conducted by me (translated from Portuguese)</footer>
+</blockquote>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Cleber</span><span style="font-size: 15px; color: #4A4944">Engineer · travels for work almost every week, always by car</span></div>
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #E6EFEB; color: #0F3D32; font-size: 13px; font-weight: 500">Wants speed and convenience</span>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; color: #2E2D2A; line-height: 1.5; font-size: 15px">
+<li>Promised parking that didn’t exist</li>
+<li>Support scattered across the app, WhatsApp and email</li>
+</ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Adriana</span><span style="font-size: 15px; color: #4A4944">Healthcare and events · travels for work every 3 or 4 months, with expenses reimbursed</span></div>
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #E6EFEB; color: #0F3D32; font-size: 13px; font-weight: 500">Wants predictability and autonomy</span>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; color: #2E2D2A; line-height: 1.5; font-size: 15px">
+<li>Filters by self check-in and free cancellation</li>
+<li>Saves options to compare later</li>
+</ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Kézia</span><span style="font-size: 15px; color: #4A4944">Advertising professional and travel agent · travels a lot, often alone</span></div>
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #E6EFEB; color: #0F3D32; font-size: 13px; font-weight: 500">Wants freedom, safety and trust</span>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; color: #2E2D2A; line-height: 1.5; font-size: 15px">
+<li>Looks for reviews about cleanliness</li>
+<li>Books 1 night to try a place, then extends</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 128px; background: #0F3D32; color: #FAF8F4; padding: 112px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #9CC9B8">Chapter 3 · Synthesis</span>
+<h2 style="margin: 0; font-size: clamp(40px, 6vw, 80px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; max-width: 1000px">Everything pointed in the same direction: <span style="color: #F2A541">a lack of trust.</span></h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<li style="border-top: 1px solid #3F6E61; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #F2A541">Pattern 01</span><span style="font-weight: 600; font-size: 19px">Distrust</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">What the platform shows doesn’t always match reality.</span></li>
+<li style="border-top: 1px solid #3F6E61; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #F2A541">Pattern 02</span><span style="font-weight: 600; font-size: 19px">Comparing multiple sources</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">Several apps open at once to check prices and reviews.</span></li>
+<li style="border-top: 1px solid #3F6E61; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #F2A541">Pattern 03</span><span style="font-weight: 600; font-size: 19px">Contacting the hotel directly</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">Calling or messaging to confirm before going.</span></li>
+<li style="border-top: 1px solid #3F6E61; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #F2A541">Pattern 04</span><span style="font-weight: 600; font-size: 19px">A short trial stay</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">Booking 1 night and extending if they like it.</span></li>
+</ol>
+<div style="border: 1px solid #3F6E61; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">The design challenge</span>
+<p style="margin: 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; letter-spacing: -0.02em">How might we help people in a hurry book a trustworthy place to stay in a few minutes and arrive only to pick up the key?</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 4 · From research to screen</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">Four principles that guided every screen</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">Each pain point found in the research became a design principle. No screen was finalized until it met all four.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">Comes from: Cleber</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Always the total price</span><span style="color: #4A4944; line-height: 1.5">The total, including fees, on every card and in the booking bar. The nightly rate becomes supporting text, never the other way around.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">Comes from: the moment of urgency</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Fewer screens, more sheets</span><span style="color: #4A4944; line-height: 1.5">Filters, room and payment open on top and return you to the same spot.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">Comes from: Cleber and Kézia</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Verified information</span><span style="color: #4A4944; line-height: 1.5">A “Confirmed by the hotel” badge, reviews by topic and accessibility details. Nothing is promised that can’t be guaranteed.</span></li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">Comes from: Adriana and the 40-minute line</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Enter details only once</span><span style="color: #4A4944; line-height: 1.5">Minimal sign-up at booking; the hotel receives everything before arrival.</span></li>
+</ul>
+</section>
+
+<section style="margin-top: 128px; background: #0F3D32; color: #FAF8F4; padding: 112px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #9CC9B8">Chapter 5 · The solution</span>
+<h2 style="margin: 0; font-size: clamp(36px, 5vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1">Book in <span style="color: #F2A541">4 taps</span></h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFE6DC">I designed the full journey in 9 steps, from search to picking up the key. For people who already have an account, booking takes just 4 taps. The screens below reflect the version revised after the usability test.</p>
+</div>
+<ol data-tour style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<li style="display: flex; flex-direction: column; gap: 16px"><img src="../assets/v3/home.jpg" alt="Home screen with the Where, When and Who search already filled in" style="width: 100%; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 26px; border: 1px solid #2C5A4E"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">01</span><span style="font-weight: 600; font-size: 18px">Search</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">The search comes pre-filled: near me, tonight, 1 night. Just tap the magnifying glass.</span></li>
+<li style="display: flex; flex-direction: column; gap: 16px"><img src="../assets/v3/resultados.jpg" alt="Results with the total price and highlight badges" style="width: 100%; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 26px; border: 1px solid #2C5A4E"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">02</span><span style="font-weight: 600; font-size: 18px">Choose a place</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">The total price on every card, plus badges such as “Best for right now” to help people decide.</span></li>
+<li style="display: flex; flex-direction: column; gap: 16px"><img src="../assets/v3/detalhe.jpg" alt="Details screen with the room recommended for the group" style="width: 100%; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 26px; border: 1px solid #2C5A4E"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">03</span><span style="font-weight: 600; font-size: 18px">Book</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">A room that fits your group is already selected. If you want a different one, just switch.</span></li>
+<li style="display: flex; flex-direction: column; gap: 16px"><img src="../assets/v3/revise.jpg" alt="Review your booking before paying" style="width: 100%; aspect-ratio: 248 / 540; object-fit: cover; object-position: top; border-radius: 26px; border: 1px solid #2C5A4E"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">04</span><span style="font-weight: 600; font-size: 18px">Review and pay</span><span style="color: #CFE6DC; line-height: 1.5; font-size: 15px">Everything on a single screen before paying. Nothing is charged at the hotel.</span></li>
+</ol>
+<div style="background: #164A3D; border-radius: 28px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 620px">
+<span style="font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15">Try booking for yourself</span>
+<span style="color: #CFE6DC; line-height: 1.5">The prototype includes the full flow in its new version: search, room, payment, key code, extending and canceling. It works on desktop and mobile.</span>
+</div>
+<a href="https://claude.ai/artifact/QM7TncHc8zCCnpwK12ubtT" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F2A541; color: #3D2606; text-decoration: none; font-weight: 600; font-size: 17px">Open the prototype <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center">
+<img src="../assets/roomio-filtros.png" alt="Roomio filters ordered by priority" loading="lazy" style="width: 100%; max-width: 300px; justify-self: center; aspect-ratio: 340 / 740; object-fit: cover; border-radius: 34px; border: 1px solid #E4E2DC; box-shadow: 0 24px 60px rgba(15,61,50,0.14)">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Decisions that came from research</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Filters ordered by what matters at the last minute</h3><p style="margin: 0; color: #4A4944; line-height: 1.6">Check-in today, free cancellation, self check-in and a 24-hour front desk come first, as Adriana and Kézia asked.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Sign-up only when booking</h3><p style="margin: 0; color: #4A4944; line-height: 1.6">Searching and browsing don’t require logging in. The details requested at booking are reused for express check-in.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">No dark patterns</h3><p style="margin: 0; color: #4A4944; line-height: 1.6">No fake scarcity counters, no discounts that hide the total and no pre-selected options.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">The experience continues until the key</h3><p style="margin: 0; color: #4A4944; line-height: 1.6">Key code, directions, support and “Stay one more night” all in one place.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 6 · Design system</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">A design system built to scale and make development easier</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">Colors and spacing are defined as variables, and every component has pressed, focus, disabled and selected states. Contrast and touch target size were requirements from the start. After the test, the system gained a simple visual rule: interactive elements are pills, and containers follow a single corner-radius scale.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">38</span><span style="font-size: 15px; color: #4A4944">components with states</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">19</span><span style="font-size: 15px; color: #4A4944">text styles in Manrope</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">50</span><span style="font-size: 15px; color: #4A4944">Material Design icons</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">44pt</span><span style="font-size: 15px; color: #4A4944">minimum touch target and AA contrast</span></div>
+</div>
+<img src="../assets/roomio-design-system.png" alt="Filter card component in all its states" style="width: 100%; aspect-ratio: 1664 / 310; object-fit: contain; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4E2DC">
+</section>
+
+
+<section id="como-usei-ia" style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Behind the scenes · AI in the process</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">How I used AI in the project</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">I used Claude as a production tool on four fronts. The AI did the execution; the problem, the criteria and every interface decision were mine.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #22684F">01</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">A brief as the single source of truth</span>
+<p style="margin: 0; line-height: 1.55; color: #2E2D2A">Before asking for any screen, I wrote a master brief with the research, personas, decisions and product rules. It went through 3 versions and marked each item as “Confirmed” or “Pending”, with one clear rule: the AI could not make up anything still pending.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #22684F">02</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Organizing and structuring the Figma file</span>
+<p style="margin: 0; line-height: 1.55; color: #2E2D2A">With Claude, I structured the file into Foundations (color, spacing and radius variables), Typography (19 styles), Icons (50), Components with states and Screens with the prototype wired up. I reviewed every step and recorded the decisions in a separate document.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #22684F">03</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">A clickable prototype in code</span>
+<p style="margin: 0; line-height: 1.55; color: #2E2D2A">The prototype, which runs on desktop and mobile, was built with Claude from the Figma screens. It’s the one I used in the usability test, and after the test I updated the flow with the 19 revised screens.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #22684F">04</span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Test transcripts</span>
+<p style="margin: 0; line-height: 1.55; color: #2E2D2A">I used AI to organize the transcripts of the 4 sessions. The analysis and prioritization of the issues found were done by me.</p>
+</div>
+</div>
+<div style="background: #0F3D32; color: #FAF8F4; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #9CC9B8">What I learned</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.5">AI speeds up the process a lot and takes repetitive work out of the way. But it doesn’t replace critical thinking. Every design decision still needs someone who understands the user and is accountable for it.</p>
+</div>
+</section>
+
+<section style="margin-top: 128px; background: #E6EFEB; padding: 112px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 7 · Usability testing</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">Roomio in users’ hands</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.6; color: #2E2D2A">
+<p style="margin: 0">The goal was to check whether people could complete the journey on their own, on their phones: search, choose a room, pay, understand how to pick up the key, extend and cancel.</p>
+<p style="margin: 0">I ran a moderated remote test over Zoom with 4 participants. Each person used the prototype on their own phone, shared their screen and thought aloud during the tasks. A pilot test validated the script before the sessions.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">4</span><span style="font-size: 15px; color: #4A4944">participants with different profiles</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">7</span><span style="font-size: 15px; color: #4A4944">tasks, in the order of a real booking</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">100%</span><span style="font-size: 15px; color: #4A4944">of tasks completed, 3 of them with brief help from the moderator</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; color: #0F3D32">7</span><span style="font-size: 15px; color: #4A4944">issues that became design decisions</span></div>
+</div>
+<p style="margin: 0; color: #2E2D2A; line-height: 1.6"><strong style="font-weight: 600">Participants:</strong> a travel professional who books frequently, a person who explores everything before deciding, a traveler who compares ratings, price and subway access, and an Airbnb user who is both a guest and a host.</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Results by task</h3>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px">
+<table class="tt" style="width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; text-align: left; min-width: 560px">
+<thead><tr style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963; text-transform: uppercase; letter-spacing: 0.04em"><th style="padding: 16px 20px; font-weight: 500">Task</th><th style="padding: 16px 20px; font-weight: 500">Completed</th><th style="padding: 16px 20px; font-weight: 500">What happened</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">1. Find a place to stay tonight</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4</td><td style="padding: 16px 20px; color: #4A4944">One participant combined filters until the list was empty</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">2. An option for 3 people</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">3 of 3 · 1 with help</td><td style="padding: 16px 20px; color: #4A4944">The recommended room was for 2; rooms for 3 were hidden</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">3. Total price and cancellation deadline</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4 · 1 with help</td><td style="padding: 16px 20px; color: #4A4944">The price was easy to find; “until today, 2 p.m.” confused 3 of 4</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">4. Log in or create an account</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4</td><td style="padding: 16px 20px; color: #4A4944">No issues</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">5. Pay and handle a declined payment</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">3 of 3</td><td style="padding: 16px 20px; color: #4A4944">Everyone switched to Pix (Brazil’s instant payment system) or another card without help</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">6. Find out how to get the key</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4 · 1 with help</td><td style="padding: 16px 20px; color: #4A4944">3 of 4 called the code a “booking code”</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">7a. Extend the stay</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4</td><td style="padding: 16px 20px; color: #4A4944">No issues; 26 seconds on average</td></tr>
+<tr style="border-top: 1px solid #E4E2DC"><td style="padding: 16px 20px; font-weight: 600">7b. Cancel the booking</td><td style="padding: 16px 20px; white-space: nowrap; color: #22684F; font-weight: 600">4 of 4</td><td style="padding: 16px 20px; color: #4A4944">All 4 landed on “Booking confirmed!” after canceling</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6B6963; line-height: 1.5">For tasks 2 and 5, the count only includes participants who went through that scenario (a search for 3 people and a declined payment).</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">What worked</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<blockquote style="margin: 0; background: #0F3D32; color: #FAF8F4; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em">“I liked that it shows the full total right away.”</p><footer style="font-size: 14px; color: #9CC9B8">P1 · total price with fees, starting from the list</footer></blockquote>
+<blockquote style="margin: 0; background: #0F3D32; color: #FAF8F4; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em">“I don’t think other apps have this.”</p><footer style="font-size: 14px; color: #9CC9B8">P3 · extending the stay, which everyone did in under 1 minute</footer></blockquote>
+<blockquote style="margin: 0; background: #0F3D32; color: #FAF8F4; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em">“I found the layout clean, not cluttered.”</p><footer style="font-size: 14px; color: #9CC9B8">P3 · and the orange highlights “worked really well,” according to P4</footer></blockquote>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Chapter 8 · Iteration</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">From finding to design decision</h2>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2E2D2A">Each issue became a design decision, validated in the prototype. In total, 19 screens were revised; these are the five highest-impact changes.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #FBE9E4; color: #8F3320; font-size: 12px; font-weight: 600">High</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">4 of 4 participants</span></div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Cancellation without confirmation</h3>
+<div class="ba" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/antes/confirmada.png" alt="Before: cancellation without confirmation" loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid #E4E2DC"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6963">Before</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/v3/cancelada.jpg" alt="After: a dedicated flow with the refund, timeline and a “Booking canceled” screen." loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 2px solid #0F3D32"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #22684F">After</figcaption></figure></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Problem:</strong> After canceling, the app went back to “Booking confirmed!”.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Solution:</strong> A dedicated flow with the refund, timeline and a “Booking canceled” screen.</p>
+</li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #FBE9E4; color: #8F3320; font-size: 12px; font-weight: 600">High</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">3 of 3 participants</span></div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Wrong room for the group</h3>
+<div class="ba" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/antes/detalhes.png" alt="Before: wrong room for the group" loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid #E4E2DC"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6963">Before</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/v3/trocar-quarto.jpg" alt="After: only compatible rooms, with “Change room” in a carousel." loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 2px solid #0F3D32"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #22684F">After</figcaption></figure></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Problem:</strong> A search for 3 people recommended a room for 2.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Solution:</strong> Only compatible rooms, with “Change room” in a carousel.</p>
+</li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #FDF1DD; color: #7A4D0B; font-size: 12px; font-weight: 600">Medium</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">3 of 4 participants</span></div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Confusing code</h3>
+<div class="ba" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/antes/confirmada.png" alt="Before: confusing code" loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid #E4E2DC"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6963">Before</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/v3/confirmada.jpg" alt="After: “Key code”, always shown with the action and 3 steps." loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 2px solid #0F3D32"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #22684F">After</figcaption></figure></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Problem:</strong> The key code was read as the booking number.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Solution:</strong> “Key code”, always shown with the action and 3 steps.</p>
+</li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #FDF1DD; color: #7A4D0B; font-size: 12px; font-weight: 600">Medium</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">2 of 4 participants</span></div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Two search bars on the home screen</h3>
+<div class="ba" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/antes/home.png" alt="Before: two search bars on the home screen" loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid #E4E2DC"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6963">Before</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/v3/home.jpg" alt="After: a single Where · When · Who bar, already filled in." loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 2px solid #0F3D32"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #22684F">After</figcaption></figure></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Problem:</strong> The difference between the two bars wasn’t clear.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Solution:</strong> A single Where · When · Who bar, already filled in.</p>
+</li>
+<li style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 4px 10px; border-radius: 999px; background: #E6EFEB; color: #22684F; font-size: 12px; font-weight: 600">Low</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6963">1 of 4 participants</span></div>
+<h3 style="margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em">Payment without review</h3>
+<div class="ba" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/antes/pagamento.png" alt="Before: payment without review" loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid #E4E2DC"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6963">Before</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="../assets/v3/revise.jpg" alt="After: a new “Review your booking” step with an itemized total." loading="lazy" style="width: 100%; aspect-ratio: 248 / 400; object-fit: cover; object-position: top; border-radius: 16px; border: 2px solid #0F3D32"><figcaption style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #22684F">After</figcaption></figure></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Problem:</strong> With a saved card, the booking was paid without a chance to review it.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4944"><strong style="font-weight: 600; color: #111111">Solution:</strong> A new “Review your booking” step with an itemized total.</p>
+</li>
+</ul>
+<p style="margin: 0; color: #4A4944; line-height: 1.6"><strong style="font-weight: 600; color: #111111">Other changes:</strong> the cancellation deadline now shows the exact time, an empty search shows how many places would remain without each filter, and “Get directions” lets you choose your navigation app.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://claude.ai/artifact/QM7TncHc8zCCnpwK12ubtT" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #0F3D32; color: #FAF8F4; text-decoration: none; font-weight: 600">Try the new version <span aria-hidden="true">↗</span></a>
+<a href="https://www.figma.com/design/gba6MuHVNUkIxi2kQLlMQL/Roomio-%E2%80%94-App-de-reserva?node-id=237-2" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid #111111; text-decoration: none; font-weight: 600">See the screens in Figma <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #22684F">Conclusion</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05">Lessons learned and next steps</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.6; color: #2E2D2A">
+<p style="margin: 0">Watching someone get stuck on a screen I thought was obvious was the most valuable part of the project. Roomio reinforced, in practice, the value of researching, testing and iterating, and today I can explain where every decision came from.</p>
+<p style="margin: 0"><strong style="font-weight: 600">Next steps:</strong> a new round of testing with different participants, using the SUS (System Usability Scale) questionnaire to compare versions. With 4 people, a test reveals the issues but does not yet measure how often they occur.</p>
+</div>
+</section>
+
+<div class="nx-wrap">
+<a href="ecommerce.html" class="nx nx-ecom">
+<div class="nx-txt">
+<div><span class="nx-k">Next case study · 02</span>
+<h3>Where an e&#8209;commerce store was losing sales on mobile</h3>
+<p>I combined GA4, Clarity, usability testing and heuristics, found two blockers in the purchase flow and delivered a handoff for each one.</p></div>
+<span class="nx-btn">Read the case study <span aria-hidden="true">→</span></span>
+</div>
+<div class="nx-vis" aria-hidden="true"><img src="../assets/ecommerce/adicionado.png?v=2" alt=""><img src="../assets/ecommerce/hero-senha.png" alt=""></div>
+</a>
+</div>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 128px 32px 64px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #6B6963">Enjoyed this case study? I’d love to talk about it</span>
+<a href="mailto:kaiquechavess@hotmail.com" style="text-decoration: none; font-size: clamp(36px, 5vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1">Let’s talk <span aria-hidden="true">→</span></a>
+</div>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid #111111; text-decoration: none; font-weight: 600">Back to home</a>
+</footer>
+</div>
+<script>window.CM_ON=["hero","count","progress","zoom"];window.CM_CFG={color:"#0F3D32",ink:"#FAF8F4",title:"Roomio"};</script>
+<script src="../assets/motion/case-motion.js"></script>
+<script src="../assets/motion/roomio-carousel.js"></script>
+<script>window.TOC_CFG={accent:"#F2A541"};</script>
+<script src="../assets/motion/toc.js"></script>
+<script src="../assets/i18n/lang.js"></script>
+</body>
+</html>
