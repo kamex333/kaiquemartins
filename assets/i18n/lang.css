@@ -1,0 +1,6 @@
+/* Seletor de idioma PT / EN */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border:var(--lang-border,1px solid #111111);border-radius:999px;background:var(--lang-bg,transparent);font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:13px;font-weight:500;line-height:1;flex:none}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;text-decoration:none;color:inherit;letter-spacing:.04em}
+.lang a:hover{color:inherit;background:var(--lang-hover,rgba(17,17,17,.08))}
+.lang a[aria-current="true"]{background:var(--lang-on-bg,#111111);color:var(--lang-on-fg,#F7F6F2)}
+@media (max-width:640px){.lang a{min-width:40px;padding:0 8px}}

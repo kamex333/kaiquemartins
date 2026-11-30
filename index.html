@@ -27,6 +27,9 @@ a[href^="mailto"][style*="clamp(30px"]{font-size:clamp(18px,5.8vw,40px)!importan
 ol>li[style*="padding: 32px"]{padding:24px!important}
 }
 </style>
+<link rel="alternate" hreflang="pt-BR" href="https://kamex333.github.io/kaiquemartins/index.html">
+<link rel="alternate" hreflang="en" href="https://kamex333.github.io/kaiquemartins/en/index.html">
+<link rel="stylesheet" href="assets/i18n/lang.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <style>
 .pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
@@ -60,6 +63,8 @@ ol>li[style*="padding: 32px"]{padding:24px!important}
 .pc-ecom .pc-btn{background:#FFD23F;border:2px solid #111111;color:#111111}
 @media (max-width:860px){.pc-grid{grid-template-columns:1fr}}
 @media (max-width:640px){
+header>.lang{order:1}
+header>nav{order:2;width:100%}
 .pc-grid{gap:20px}
 .pc{border-radius:20px}
 .pc-vis{height:150px;gap:8px;padding:18px 16px 0}
@@ -89,6 +94,7 @@ ol>li[style*="padding: 32px"]{padding:24px!important}
 <a href="#sobre" style="text-decoration: none; padding: 12px 14px">Sobre mim</a>
 <a href="#contato" style="text-decoration: none; padding: 12px 18px; border-radius: 999px; background: #111111; color: #F7F6F2">Contato</a>
 </nav>
+<div class="lang" role="group" aria-label="Idioma / Language"><a href="index.html" hreflang="pt-BR" lang="pt-BR" aria-current="true" title="Português">PT</a><a href="en/index.html" hreflang="en" lang="en" title="English">EN</a></div>
 </header>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-direction: column; gap: 40px">
@@ -213,5 +219,6 @@ ol>li[style*="padding: 32px"]{padding:24px!important}
 </div>
 <script>window.FX_ON=["hero","reveal","cards","count"];</script>
 <script src="assets/motion/motion.js"></script>
+<script src="assets/i18n/lang.js"></script>
 </body>
 </html>

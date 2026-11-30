@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessories e-commerce · Case study · Kaique Martins</title>
+<meta name="description" content="Case study of a phone accessories e-commerce store: GA4, Clarity, usability testing and heuristics to find where the purchase flow broke down, plus two handoffs, one for the cart and one for password recovery.">
+<meta property="og:title" content="Accessories e-commerce · Case study · Kaique Martins">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="A real freelance project: where an accessories e-commerce store was losing sales on mobile, and what I proposed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: neo-brutalista. Fundo creme, bordas pretas de 2px, sombra dura deslocada, blocos em tomate, cobalto e amarelo. Coluna de 1200px, capítulos numerados em etiqueta preta. Tema único claro, como o resto do site. */
+:root{
+ --bg:#FFF6E5; --paper:#FFFFFF; --ink:#111111; --text:#2A2A2A; --muted:#4D4A44; --soft:#6E6A62;
+ --tomato:#FF5A36; --cobalt:#2F5BFF; --sun:#FFD23F; --sky:#DCE4FF; --mint:#C9F2DC; --lilac:#E9DFFF; --peach:#FFE0D3;
+ --blue:#007AFF;
+ --b:2px solid var(--ink); --sh:6px 6px 0 var(--ink); --sh-s:4px 4px 0 var(--ink);
+ --f-sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --f-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.box{background:var(--paper);border:var(--b);border-radius:22px;box-shadow:var(--sh)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.02em;border:var(--b);border-radius:999px;padding:5px 12px;background:var(--paper)}
+
+/* topo */
+.topbar{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:10px 20px;border:var(--b);border-radius:14px;background:var(--paper);box-shadow:var(--sh-s)}
+.topbar a{text-decoration:none;font-weight:600;padding:8px 0;display:inline-flex;gap:8px;align-items:center}
+.brand{gap:0!important;font-weight:800!important;font-size:18px;letter-spacing:-.01em}
+.brand span{color:var(--tomato)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-top:40px}
+.hero-main{background:var(--tomato);padding:48px;display:flex;flex-direction:column;gap:24px}
+.hero-main .kicker{font-family:var(--f-mono);font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(40px,5.2vw,72px);font-weight:800;letter-spacing:-.045em;line-height:.96}
+.hero-main .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:500;max-width:620px}
+.hero-side{padding:32px;display:flex;flex-direction:column;gap:20px;justify-content:space-between}
+.hero-side p{font-size:18px;line-height:1.6;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .tag{background:var(--sky)}
+.now{border-top:var(--b);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.now .lbl{font-family:var(--f-mono);font-size:12px;font-weight:700}
+.now div{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none}
+
+/* resumo */
+.resume{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:40px}
+.resume .box{padding:28px;display:flex;flex-direction:column;gap:10px}
+.resume .lbl{font-family:var(--f-mono);font-size:12px;font-weight:700}
+.resume .big{font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.resume p.s{color:var(--muted);font-size:16px;line-height:1.55}
+
+/* capítulos */
+.chapter{padding-top:112px;display:flex;flex-direction:column;gap:36px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:860px}
+.num{align-self:flex-start;font-family:var(--f-mono);font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:6px}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.head p,.prose p{font-size:19px;line-height:1.62;color:var(--text)}
+.prose{display:flex;flex-direction:column;gap:16px;max-width:780px}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{padding:28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{color:var(--muted);font-size:16px;line-height:1.55}
+.from{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:.03em}
+
+/* fontes */
+.src{padding:26px;display:flex;flex-direction:column;gap:12px}
+.src .q{font-family:var(--f-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.src .ask{font-size:17px;font-weight:600;line-height:1.4}
+.src .ans{font-size:16px;line-height:1.55;color:var(--muted);border-top:2px dashed #BDB5A6;padding-top:12px}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat{padding:30px;display:flex;flex-direction:column;gap:12px}
+.stat b{font-size:clamp(56px,7vw,92px);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.stat p{font-size:17px;line-height:1.5}
+.stat small{font-family:var(--f-mono);font-size:12px;font-weight:700}
+.stat.blue{background:var(--cobalt);color:#fff}
+.stat.blue small{color:#DCE4FF}
+.stat.yellow{background:var(--sun)}
+.funnel{padding:32px;display:flex;flex-direction:column;gap:18px}
+.funnel .t{font-weight:700;font-size:19px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:16px;align-items:center}
+.bar span{font-weight:600}
+.track{height:34px;background:#F3EEE3;border:var(--b);border-radius:10px;overflow:hidden}
+.fill{height:100%;background:var(--tomato);border-right:var(--b)}
+.fill.gray{background:#BDB5A6}
+.bar b{font-size:26px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.funnel p{font-size:16px;color:var(--muted);line-height:1.55}
+.callout{background:var(--ink);color:var(--bg);border-radius:22px;padding:36px 40px;display:flex;gap:28px;align-items:center}
+.callout .e{font-size:44px;flex:none}
+.callout p{font-size:clamp(20px,2.4vw,28px);line-height:1.4;font-weight:500}
+.aside{padding:24px 28px;background:var(--peach);display:flex;gap:20px;align-items:flex-start}
+.aside b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.aside p{font-size:16px;line-height:1.55}
+
+/* prioridade */
+.qs .card .q{font-family:var(--f-mono);font-size:12px;font-weight:700}
+.finding{padding:24px;display:flex;flex-direction:column;gap:10px}
+.sev{align-self:flex-start;font-family:var(--f-mono);font-size:12px;font-weight:700;border:var(--b);border-radius:999px;padding:3px 10px}
+.sev.s4{background:var(--tomato)}
+.sev.s3{background:var(--sun)}
+.finding p{color:var(--muted);font-size:15px;line-height:1.5}
+.finding .ev{font-family:var(--f-mono);font-size:12px;color:var(--soft)}
+
+/* escopo */
+.scope ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.45}
+.scope li{display:flex;gap:10px}
+.scope .in{background:var(--mint)}
+.scope .in li::before{content:"✓";font-weight:800}
+.scope .out li{color:var(--muted)}
+.scope .out li::before{content:"→";color:var(--soft)}
+.scope .lbl{font-family:var(--f-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+
+/* imagens reais */
+.figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.figure img{display:block;width:100%;height:auto;border-radius:18px;border:var(--b);background:#fff;box-shadow:var(--sh)}
+.figure figcaption{font-family:var(--f-mono);font-size:12px;color:var(--soft);line-height:1.5}
+.scroll-x{overflow-x:auto;border-radius:18px;border:var(--b);background:#fff;box-shadow:var(--sh)}
+.scroll-x img{display:block;min-width:820px;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:start}
+.split .figure img{max-width:300px}
+
+/* handoff */
+.note{background:var(--sun);border:var(--b);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh);transform:rotate(-1deg)}
+.note h3{font-size:18px}
+.note ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45}
+.note li{display:flex;gap:10px;align-items:flex-start}
+.note li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700}
+.handoff-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:40px;align-items:start}
+.contents{display:flex;flex-wrap:wrap;gap:8px}
+.contents .tag{background:var(--lilac)}
+.tbl{overflow-x:auto;background:var(--paper);border:var(--b);border-radius:20px;box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;padding:14px 18px;border-bottom:2px solid var(--ink);vertical-align:top;line-height:1.45}
+th{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;background:var(--sun)}
+tr:last-child td{border-bottom:0}
+td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cobalt)}
+
+/* status */
+.state .card .badge{align-self:flex-start}
+.badge.go{background:var(--mint)}
+.badge.wait{background:var(--sun)}
+
+/* ia + aprendizados */
+.ai .card .n{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--tomato)}
+.ai .card:nth-child(2){background:var(--sky)}
+.ai .card:nth-child(4){background:var(--lilac)}
+.lesson{padding:28px;display:flex;flex-direction:column;gap:10px}
+.lesson:nth-child(1){background:var(--peach)}
+.lesson:nth-child(2){background:var(--mint)}
+.lesson:nth-child(3){background:var(--sky)}
+.lesson p{font-size:16px;line-height:1.55;color:var(--text)}
+
+/* fim */
+.end{margin-top:112px;margin-bottom:56px;background:var(--cobalt);color:#fff;padding:48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.end p{font-size:clamp(30px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1;max-width:640px}
+.end .btns{display:flex;flex-wrap:wrap;gap:12px}
+.pillbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:var(--b);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--sh-s);transition:transform .15s ease,box-shadow .15s ease}
+.pillbtn.y{background:var(--sun)}
+.pillbtn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+
+/* hero visual */
+.hero-vis{background:var(--sky);padding:60px 24px 24px;display:flex;flex-direction:column;position:relative}
+.hero-vis .lbl{position:absolute;top:16px;left:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.duo figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.duo img{width:100%;height:auto;aspect-ratio:430/860;object-fit:cover;object-position:top;display:block;border:var(--b);border-radius:20px;box-shadow:var(--sh-s);background:#fff}
+.duo figcaption{font-size:15px;line-height:1.45;font-weight:500}
+.duo figcaption b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px}
+.meta > div{padding:20px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.meta > div + div{border-left:var(--b)}
+.meta .lbl{font-family:var(--f-mono);font-size:12px;font-weight:700}
+.meta span:last-child{font-size:16px;font-weight:500;line-height:1.45}
+/* telas reais */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:20px;align-items:start;overflow-x:auto;background:var(--sky);border:var(--b);border-radius:26px;padding:32px 24px;scroll-snap-type:x mandatory}
+.gallery figure{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px;scroll-snap-align:start}
+.gallery img{width:100%;height:auto;aspect-ratio:430/932;object-fit:cover;object-position:bottom;display:block;border:var(--b);border-radius:22px;box-shadow:var(--sh);background:#fff}
+.gallery figcaption{font-size:14px;line-height:1.45;color:var(--text)}
+.gallery figcaption b{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;display:inline-block;margin-bottom:6px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--sun);font-weight:700}
+.gallery figure.wide img{aspect-ratio:430/400}
+.gallery{scroll-padding-inline:24px}
+.gallery::after{content:"";flex:none;width:1px}
+.hint{font-family:var(--f-mono);font-size:12px;color:var(--soft)}
+.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats.four .stat b{font-size:clamp(48px,5vw,72px)}
+.quote-in{background:var(--mint);padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+.quote-in p{font-size:19px;line-height:1.55}
+@media (max-width:1000px){.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.gallery{display:flex}.gallery figure{flex:none;width:210px}.gallery figure.wide{width:260px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta > div:nth-child(3){border-left:0}.meta > div:nth-child(n+3){border-top:var(--b)}}
+@media (max-width:640px){.stats.four{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.meta > div + div{border-left:0;border-top:var(--b)}.gallery{display:flex;padding:24px 20px;gap:18px;scroll-padding-inline:20px}.gallery figure{flex:none;width:210px}.gallery figure.wide{width:260px}.hero-vis{padding:56px 16px 20px}.duo{gap:12px}.duo figcaption{font-size:14px}}
+
+@media (max-width:900px){
+ .hero,.resume,.stats{grid-template-columns:1fr}
+ .split,.handoff-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ :root{--sh:4px 4px 0 var(--ink)}
+ .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .topbar{padding:6px 14px}
+ .hero{padding-top:28px;gap:20px}
+ .hero-main{padding:28px 22px}
+ .hero-side,.resume .box,.card,.stat,.src,.lesson{padding:22px}
+ .chapter{padding-top:80px;gap:28px}
+ .grid,.grid.two{grid-template-columns:1fr;gap:18px}
+ .bar{grid-template-columns:84px minmax(0,1fr) 48px;gap:10px}
+ .bar b{font-size:20px}
+ .funnel{padding:22px}
+ .callout{flex-direction:column;align-items:flex-start;gap:12px;padding:26px 22px}
+ .aside{flex-direction:column;gap:8px}
+ .screens{padding:28px 12px}
+ .note{transform:none}
+ .end{padding:32px 22px;margin-top:80px}
+}
+.ut{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.ut .box{padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ut .q{font-family:var(--f-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--cobalt)}
+.ut ul,.ut ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.5}
+.ut-how li{padding-left:18px;position:relative}
+.ut-how li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--tomato);border:1.5px solid var(--ink)}
+.ut-why{font-size:16px;line-height:1.55;color:var(--muted);border-top:2px dashed #BDB5A6;padding-top:14px}
+.ut .k,.hit-l .k{font-weight:700;color:var(--ink)}
+.ut-tasks{background:var(--sky)!important}
+.ut-tasks ol{counter-reset:t}
+.ut-tasks li{counter-increment:t;display:flex;gap:12px;align-items:flex-start}
+.ut-tasks li::before{content:counter(t,decimal-leading-zero);flex:none;font-family:var(--f-mono);font-size:12px;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:2px 6px;margin-top:1px}
+.hit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 84px;gap:18px;align-items:center}
+.hit-l{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.4}
+.hit-l span{font-size:14px;color:var(--muted)}
+.hit-n{font-size:22px;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.ut{grid-template-columns:1fr}}
+@media (max-width:640px){.ut .box{padding:22px}.ut{gap:18px}.hit{grid-template-columns:minmax(0,1fr) 64px;gap:8px 12px}.hit-l{grid-column:1/-1}.hit-n{font-size:18px}.hits{gap:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/motion/case-motion.css">
+<link rel="stylesheet" href="../assets/motion/next-case.css">
+<link rel="stylesheet" href="../assets/motion/toc.css">
+<link rel="alternate" hreflang="pt-BR" href="https://kamex333.github.io/kaiquemartins/ecommerce.html">
+<link rel="alternate" hreflang="en" href="https://kamex333.github.io/kaiquemartins/en/ecommerce.html">
+<link rel="stylesheet" href="../assets/i18n/lang.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="Navigation">
+    <a href="index.html"><span aria-hidden="true">←</span> All projects</a>
+    <a class="brand" href="index.html">kaique<span>.</span>martins</a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <span class="tag" style="background:var(--sun)">Case 02</span>
+    <div class="lang" style="--lang-border:2px solid #111111" role="group" aria-label="Idioma / Language"><a href="../ecommerce.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="ecommerce.html" hreflang="en" lang="en" aria-current="true" title="English">EN</a></div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="box hero-main">
+      <span class="kicker">CLIENT PROJECT · E-COMMERCE · 2026</span>
+      <h1>How I found where an e‑commerce store was losing sales on mobile.</h1>
+      <p class="lede">A freelance project for an online phone accessories store, from a diagnosis with GA4 and Clarity to two handoffs delivered to the team.</p>
+      <p style="font-size:14px;line-height:1.5;font-weight:500">The store operates in Brazil, so the screens are in Portuguese. Interface labels quoted in the text have been translated.</p>
+    </div>
+    <div class="box hero-vis" aria-label="The solution">
+      <span class="tag lbl" style="background:var(--sun)">The solution in two deliverables</span>
+      <div class="duo">
+        <figure><img src="../assets/ecommerce/adicionado.png?v=2" alt="Side cart open on a phone, with the item-added notice, the order summary and the Checkout button" width="430" height="932"><figcaption><b>Handoff 01 · Cart</b></figcaption></figure>
+        <figure><img src="../assets/ecommerce/hero-senha.png" alt="Check your email screen, with the masked address and the Resend link button" width="315" height="675"><figcaption><b>Handoff 02 · Password</b></figcaption></figure>
+      </div>
+    </div>
+  </header>
+
+  <section class="box meta" aria-label="Project overview">
+    <div><span class="lbl">MY ROLE</span><span>UX Designer, from diagnosis to handoff, as a freelancer</span></div>
+    <div><span class="lbl">TIMELINE</span><span>4 weeks, October to November 2026</span></div>
+    <div><span class="lbl">TOOLS</span><span>GA4, Clarity, usability testing, Figma, Claude</span></div>
+    <div><span class="lbl">STATUS</span><span>Both handoffs are being implemented</span></div>
+  </section>
+
+  <section class="resume" aria-label="Summary" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="box">
+      <span class="lbl">THE PROBLEM</span>
+      <p class="big">On mobile, half of the people who added something to the cart never even started checkout.</p>
+      <p class="s">The cart didn’t appear after adding an item. And right after that, returning customers got stuck at login.</p>
+    </div>
+    <div class="box" style="background:var(--sun)">
+      <span class="lbl">WHAT I DID</span>
+      <p class="big">Two handoffs, one for each blocker.</p>
+      <p class="s" style="color:var(--text)"><b>Cart:</b> I separated “Buy now” from “Add to cart” and created a side cart that shows what was added without leaving the page.</p>
+      <p class="s" style="color:var(--text)"><b>Password:</b> I designed a recovery flow that tells people the next step after requesting the link and takes them back to their purchase.</p>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="chapter" aria-labelledby="c1">
+    <div class="head">
+      <span class="num">01 · Context and research</span>
+      <h2 id="c1">Before redesigning, I set out to understand where the purchase broke down</h2>
+      <p>The brief was open-ended: find the site’s biggest problems. The e-commerce lead already had a hunch: people couldn’t find the cart button at the top of the page.</p>
+      <p>My 10 years in investments taught me to understand a problem through data before deciding what to do. Here, the starting point was the purchase funnel. I used four sources, each one answering a different question.</p>
+    </div>
+    <div class="grid">
+      <div class="box src">
+        <span class="q" style="color:var(--cobalt)">GA4 · funnel and events</span>
+        <p class="ask">At which step do people give up?</p>
+        <p class="ans">Between the cart and payment, and much more often on mobile. It also showed that the tracking had errors.</p>
+      </div>
+      <div class="box src">
+        <span class="q" style="color:var(--cobalt)">Clarity · heatmaps and recordings</span>
+        <p class="ask">What do people try to do but can’t?</p>
+        <p class="ans">Many taps on elements that don’t respond, and a large drop-off right after “Checkout,” at login.</p>
+      </div>
+      <div class="box src">
+        <span class="q" style="color:var(--cobalt)">Usability test · 7 people</span>
+        <p class="ask">What is it like to buy and log in, from start to finish?</p>
+        <p class="ans">An exploratory test with 7 people from the internal team, all on mobile. 9 findings.</p>
+      </div>
+      <div class="box src">
+        <span class="q" style="color:var(--cobalt)">Heuristics · Nielsen</span>
+        <p class="ask">Which principles does the product page violate?</p>
+        <p class="ans">The item-added notice covers the shopping bag icon and disappears on its own, and the same thing appears under different names.</p>
+      </div>
+    </div>
+
+    <div class="ut">
+      <div class="box ut-how">
+        <span class="q">How the usability test worked</span>
+        <ul>
+          <li><span class="k">7 people from the internal team</span>, with different roles, ages and levels of comfort with technology.</li>
+          <li><span class="k">All on mobile</span>, because 87% of users access the site on their phones, according to GA4.</li>
+          <li><span class="k">Remote, over Zoom</span>, with screen recordings and notes from each session.</li>
+          <li><span class="k">10 to 18 minutes</span> per person, thinking aloud.</li>
+        </ul>
+        <p class="ut-why"><span class="k">Why the team and not customers?</span> I needed quick answers, and the team was within reach. Since these people already know the site, if they got stuck, a new customer is likely to get stuck at the same points, or more.</p>
+      </div>
+      <div class="box ut-tasks">
+        <span class="q">The 6 tasks</span>
+        <ol>
+          <li>Your phone is an iPhone 17 Pro Max and you want a blue case for it.</li>
+          <li>In the same order, also get a portable charger.</li>
+          <li>Before paying, check the total and continue with the purchase.</li>
+          <li>To continue, use your account. If you don’t have one, create it.</li>
+          <li>If you don’t remember your password, find a way to get back into your account.</li>
+          <li>Make sure everything is correct and place the order.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="box funnel hits">
+      <span class="t">Where people got stuck in the test</span>
+      <div class="hit"><p class="hit-l"><span class="k">Thought “Buy now” went straight to payment</span><span>So they didn’t add more items to the cart.</span></p><div class="track"><div class="fill" style="width:71.4%"></div></div><b class="hit-n">5 of 7</b></div>
+      <div class="hit"><p class="hit-l"><span class="k">Couldn’t find the cart after adding an item</span><span>Went to payment without seeing the total.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 of 7</b></div>
+      <div class="hit"><p class="hit-l"><span class="k">Got stuck recovering the password</span><span>The email landed in the junk folder, and switching to the inbox and back to the site was confusing.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 of 7</b></div>
+      <p>This is a qualitative test, designed to find problems. That’s why I show how many people got stuck rather than a percentage.</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="chapter" aria-labelledby="c2">
+    <div class="head">
+      <span class="num">02 · What the numbers showed</span>
+      <h2 id="c2">The hidden cart was real. But the problem continued past it.</h2>
+      <p>When people did manage to move forward, they got stuck again when logging in. There were two blockers, one after the other.</p>
+    </div>
+
+    <div class="box funnel">
+      <span class="t">Sessions with an item in the cart that didn’t start checkout</span>
+      <div class="bar"><span>Mobile</span><div class="track"><div class="fill" style="width:51%"></div></div><b>51%</b></div>
+      <div class="bar"><span>Desktop</span><div class="track"><div class="fill gray" style="width:38%"></div></div><b>38%</b></div>
+      <p>In Clarity, 98 sessions tapped “Checkout,” but only 63 reached payment. What stood in between was the login. <span class="mono" style="font-size:12px">Source: GA4 and Clarity</span></p>
+    </div>
+
+    <div class="stats four">
+      <div class="box stat blue"><b>2.2×</b><p>Users who go through login convert at more than twice the site average: 2.86% vs. 1.32%.</p><small>CLARITY · 30 DAYS</small></div>
+      <div class="box stat yellow"><b>48%</b><p>of people who reach login are returning users who had visited the store before.</p><small>CLARITY · 451 USERS</small></div>
+      <div class="box stat"><b style="color:var(--tomato)">24%</b><p>of sessions on the login page had taps on something that didn’t respond. Across the whole site: 3.2%.</p><small>CLARITY · 734 SESSIONS</small></div>
+      <div class="box stat"><b>3.3×</b><p>The payment event fired 3.3 times per checkout. Without fixing that, no before-and-after comparison would be reliable.</p><small>GA4 · AUDIT</small></div>
+    </div>
+
+    <div class="callout">
+      <p>In other words, the most committed customers, often returning ones, were the ones getting stuck the most. That changed the project’s focus.</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="chapter" aria-labelledby="c3">
+    <div class="head">
+      <span class="num">03 · Prioritization</span>
+      <h2 id="c3">I found 16 problems. I chose 2.</h2>
+      <p>Trying to fix everything at once was the fastest way to get nothing approved. So I asked three questions about each finding.</p>
+    </div>
+    <div class="grid qs">
+      <div class="box card"><span class="q">QUESTION 1</span><h3>How severe is it?</h3><p>Nielsen’s severity scale, from 1 to 4: does it block the purchase, get in the way a lot or just annoy?</p></div>
+      <div class="box card"><span class="q">QUESTION 2</span><h3>Who is affected?</h3><p>A problem in the path of someone who is already buying costs more than a problem on a product listing.</p></div>
+      <div class="box card"><span class="q">QUESTION 3</span><h3>Can it be changed?</h3><p>The login screens belong to the e-commerce platform, not the store. That changed the kind of deliverable.</p></div>
+    </div>
+    <div class="prose">
+      <p>The two areas of focus were the cart and password recovery, both with severity 4. Warranty, technical specifications, reviews and the wish list were noted for a future round.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="chapter" aria-labelledby="c4">
+    <div class="head">
+      <span class="num">04 · Handoff 01 · Cart</span>
+      <h2 id="c4">Making the cart appear at the right moment</h2>
+      <p>It wasn’t just the icon. The page had two “Buy now” buttons. The one on the product page did add the item, but the cart didn’t open and it looked like it went straight to payment, so nobody added more items. And the item-added notice covered the shopping bag icon.</p>
+    </div>
+
+    <div class="gallery" tabindex="0" aria-label="Cart handoff screens">
+      <figure><img src="../assets/ecommerce/pdp.png?v=2" alt="Product page with Buy now and Add to cart" width="430" height="1300"><figcaption><b>Product</b><br>“Buy now” goes to payment. “Add to cart” opens the cart.</figcaption></figure>
+      <figure><img src="../assets/ecommerce/adicionado.png?v=2" alt="Side cart with one item, numbered with the handoff changes" width="430" height="932"><figcaption><b>Side cart</b><br>Notice, summary and “Checkout” before the recommendations.</figcaption></figure>
+      <figure><img src="../assets/ecommerce/dois-itens.png?v=2" alt="Side cart with a case and a screen protector" width="430" height="932"><figcaption><b>Two items</b><br>A case and a screen protector together, without leaving the page.</figcaption></figure>
+      <figure><img src="../assets/ecommerce/vazio.png" alt="Empty side cart with See what’s new and Choose my device" width="430" height="932"><figcaption><b>Empty</b><br>Instead of a blank screen, two ways to keep going.</figcaption></figure>
+      <figure class="wide"><img src="../assets/ecommerce/home-cards.png?v=2" alt="Home page product grid with See options, Buy now and the shopping bag button" width="430" height="400"><figcaption><b>Product grid</b><br>Products with variants show “See options.” Without variants, “Buy now” and the bag.</figcaption></figure>
+    </div>
+    <p class="hint">Figma screens, mobile. The brand has been hidden for confidentiality.</p>
+
+    <div class="grid">
+      <div class="box card"><span class="from">From the usability test</span><h3>Two clear paths</h3><p>“Buy now” remains the primary button. “Add to cart” sits right below it, for people who want a case and a screen protector together.</p></div>
+      <div class="box card"><span class="from">From the heuristics</span><h3>A side cart, not another page</h3><p>I chose a side cart so people stay on the same product page. That way they don’t have to go back and find their place again with every item they add.</p></div>
+      <div class="box card"><span class="from">From the client’s hunch</span><h3>Blue bag icon and counter</h3><p>The same symbol across the whole site, in the action color. The counter only appears when there are items in the cart.</p></div>
+      <div class="box card"><span class="from">From the catalog</span><h3>The right rule for every product grid</h3><p>With a color or model choice, “See options.” Without variants, “Buy now” and the bag. That way nobody ends up with a case for the wrong phone.</p></div>
+    </div>
+
+    <div class="grid two scope">
+      <div class="box card in"><span class="lbl">In the handoff</span><ul><li>“Add to cart” and “Buy now” on the product page</li><li>Side cart with added, two-item, empty and error states</li><li>Bag icon and counter in the header and product grids</li><li>GA4 events to compare before and after</li></ul></div>
+      <div class="box card out"><span class="lbl" style="color:var(--soft)">Left for later, on purpose</span><ul><li>Warranty badge by category</li><li>Highlights block on the product details</li><li>New desktop header</li></ul><p style="margin-top:6px">I did design these items. I removed them because too many changes at once make approval harder and make it impossible to know what affected conversion.</p></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="chapter" aria-labelledby="c5">
+    <div class="head">
+      <span class="num">05 · Handoff 02 · Password recovery</span>
+      <h2 id="c5">Bringing back people who forgot their password</h2>
+      <p>The login screens belong to the e-commerce platform, not the store. I couldn’t just deliver new screens. I had to show another company why it was worth changing something it owns.</p>
+    </div>
+
+    <div class="split">
+      <figure class="figure">
+        <img src="../assets/ecommerce/k6-recuperar-senha.jpg" alt="Test recording on an iPhone: login screen with the password recovery link in small text" width="384" height="848">
+        <figcaption>I retraced on my iPhone the path where 4 of the 7 people got stuck (1 min 16 s). Personal data and brand hidden.</figcaption>
+      </figure>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <h3 style="font-size:26px">What the recording showed</h3>
+        <div class="box finding"><span class="sev s4">Severity 4</span><h3>After submitting, no next step</h3><p>A green notice appears and the person stays on the same screen, unsure whether to wait, open their email or try again.</p></div>
+        <div class="box finding"><span class="sev s4">Severity 4</span><h3>The email lands in the junk folder</h3><p>In Outlook, the password email ended up in junk along with promotional emails.</p></div>
+        <div class="box finding"><span class="sev s3">Severity 3</span><h3>“hotmail.vom” goes through without a warning</h3><p>A typo in the domain is accepted, and the person waits for an email that will never arrive.</p></div>
+        <p style="color:var(--muted);font-size:16px;line-height:1.55">In one Clarity recording, a person tried to log in twice, failed and created a new account in the middle of checkout. As a result, the store loses the purchase history of an existing customer.</p>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <div class="scroll-x"><img src="../assets/ecommerce/login-fluxo-mobile.jpg" alt="Six screens of the proposed mobile flow: login, recover password or email, check your email, new password, password changed and expired link" width="2180" height="703"></div>
+      <figcaption>Proposed mobile flow, 390 px. “Check your email” and “This link is no longer valid” are new screens. On mobile, swipe sideways.</figcaption>
+    </figure>
+
+    <div class="grid">
+      <div class="box card"><span class="from">From the recording</span><h3>A next-step screen</h3><p>The email address appears masked so people can check it, with “Resend link” and a countdown, “Fix email” and a reminder to check the junk folder.</p></div>
+      <div class="box card"><span class="from">From the budget</span><h3>Email link first, code as plan B</h3><p>SMS and WhatsApp have a per-message cost. I chose a main approach with no extra cost, using the link the platform already provides.</p></div>
+      <div class="box card"><span class="from">From the funnel</span><h3>Back to the cart</h3><p>After creating a new password, the person is logged in and taken back to where they were. This is where the two handoffs connect.</p></div>
+      <div class="box card"><span class="from">From the platform</span><h3>Requests framed as questions</h3><p>For each request, the platform answers whether it can already be configured, needs customization or isn’t possible.</p></div>
+    </div>
+
+    <figure class="figure">
+      <img src="../assets/ecommerce/login-confira-desktop.jpg" alt="Check your email screen on desktop, with the masked address and the Resend link button" width="1146" height="715">
+      <figcaption>The same screen on desktop, 1440 px. A single column up to 488 px wide, tested from 320 to 1440 px.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 06 -->
+  <section class="chapter" aria-labelledby="c6">
+    <div class="head">
+      <span class="num">06 · Delivery</span>
+      <h2 id="c6">A handoff you can understand without a meeting</h2>
+      <p>The people implementing it weren’t part of my conversations with the client. So every rule had to be written down, in the place where developers would look for it.</p>
+    </div>
+    <div class="handoff-grid">
+      <div class="note">
+        <h3>What changed on this screen</h3>
+        <ol>
+          <li><span>1</span>“Add to cart” below “Buy now,” with a blue outline. Opens the side cart.</li>
+          <li><span>2</span>Sticky bar with price, bag and “Buy now.” The bag does the same as button 1.</li>
+          <li><span>3</span>Blue bag in the header, with a counter that disappears when the cart is empty.</li>
+        </ol>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p style="font-size:18px;line-height:1.6;color:var(--text)">In Figma, each screen got a yellow card next to it listing only what changed, plus numbered markers on the elements. The same rules were added to Dev Mode annotations and to a separate document.</p>
+        <p style="font-size:18px;line-height:1.6;color:var(--text)">In GA4, I requested a new event to track when the cart opens and where each buy click comes from, plus a fix for the payment event that was double-counting.</p>
+        <div class="contents"><span class="tag">Components</span><span class="tag">Tokens</span><span class="tag">Responsive</span><span class="tag">States</span><span class="tag">Accessibility</span><span class="tag">Acceptance criteria</span><span class="tag">GA4 events</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="chapter" aria-labelledby="c7">
+    <div class="head">
+      <span class="num">07 · Where the project stands</span>
+      <h2 id="c7">In implementation, with metrics already defined</h2>
+      <p>Both handoffs were delivered in November 2026 and are being implemented by the development team. Measurement will happen once the changes go live, but the baseline and metrics were defined before launch.</p>
+    </div>
+    <div class="box quote-in">
+      <span class="lbl mono" style="font-size:12px;font-weight:700">HOW THE PROPOSAL WAS RECEIVED</span>
+      <p>The team received the proposal very well. What stood out most was the finding that users who go through login convert at more than twice the rate.</p>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>What I’ll measure</th><th>How</th><th>Baseline</th></tr></thead>
+        <tbody>
+          <tr><td>Cart to payment, on mobile</td><td>Sessions that start checkout divided by sessions with an item in the cart, 4 weeks before and 4 weeks after</td><td><b>49%</b></td></tr>
+          <tr><td>Cart opens</td><td>How often it opens automatically and how often via the icon</td><td>Not previously tracked</td></tr>
+          <tr><td>Completed password recoveries</td><td>Passwords changed divided by recoveries requested</td><td>Requested from the platform</td></tr>
+          <tr><td>Duplicate accounts</td><td>New accounts with a CPF (Brazilian taxpayer ID) that already existed</td><td>Requested from the platform</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose"><p>Once each deliverable has been live for 4 weeks, I’ll update this case study with the numbers.</p></div>
+  </section>
+
+  <!-- IA -->
+  <section class="chapter" id="como-usei-ia" aria-labelledby="c8">
+    <div class="head">
+      <span class="num">Behind the scenes · AI in the process</span>
+      <h2 id="c8">How I used AI in the project</h2>
+      <p>I used Claude as a production tool. The AI did the execution; the problem, the criteria and every design decision were mine.</p>
+    </div>
+    <div class="grid ai">
+      <div class="box card"><span class="n">01</span><h3>Cross-referencing data</h3><p>Organizing the GA4 and Clarity exports and cross-referencing them with the test findings. Interpreting what mattered and prioritizing were done by me.</p></div>
+      <div class="box card"><span class="n">02</span><h3>Documenting discovery</h3><p>A living document with each finding, its evidence and its severity, which I updated with every new source.</p></div>
+      <div class="box card"><span class="n">03</span><h3>Building and annotating in Figma</h3><p>Mobile and desktop versions of each screen, yellow notes and Dev Mode annotations, always reviewed by me before moving on.</p></div>
+      <div class="box card"><span class="n">04</span><h3>Writing the handoffs</h3><p>Rules, states, acceptance criteria and events, based on the decisions I had made with the client.</p></div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="chapter" aria-labelledby="c9">
+    <div class="head">
+      <span class="num">08 · Takeaways</span>
+      <h2 id="c9">What this project taught me</h2>
+      <p>This was my first project with a client, working with the store’s data and a platform I didn’t control.</p>
+    </div>
+    <div class="grid">
+      <div class="box lesson"><h3>Look at the data before designing</h3><p>I started from a hunch about an icon. The data revealed the whole flow and a second friction point, at login.</p></div>
+      <div class="box lesson"><h3>Cutting scope was the hard part</h3><p>Dropping the warranty badge and the header hurt. But that’s what made the handoff possible to approve and to measure.</p></div>
+      <div class="box lesson"><h3>Designing what isn’t mine</h3><p>When the screen belongs to another company, the deliverable becomes a conversation: evidence, a prioritized request and clear questions.</p></div>
+    </div>
+  </section>
+
+<div class="nx-wrap in-wrap">
+<a href="roomio.html" class="nx nx-roomio">
+<div class="nx-txt">
+<div><span class="nx-k">Next case study · 01</span>
+<h3>Roomio</h3>
+<p>An app for booking a place to stay tonight, with the total price shown from the very first card and no line at check-in.</p></div>
+<span class="nx-btn">Read the case study <span aria-hidden="true">→</span></span>
+</div>
+<div class="nx-vis" aria-hidden="true"><img src="../assets/v3/home.jpg" alt=""><img src="../assets/v3/detalhe-topo.jpg" alt=""><img src="../assets/v3/confirmada.jpg" alt=""></div>
+</a>
+</div>
+  <footer class="box end">
+    <p>Want to talk about this case study? I’d be glad to.</p>
+    <div class="btns">
+      <a class="pillbtn y" href="mailto:kaiquechavess@hotmail.com">Send me an email →</a>
+      <a class="pillbtn" href="https://www.linkedin.com/in/kaique-martinss" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pillbtn" href="index.html">See other projects</a>
+    </div>
+  </footer>
+</div>
+<script>window.CM_ON=["hero","count","progress","bars","mark","zoom"];window.CM_CFG={color:"#FF5A36",ink:"#111111",mark:"#FFD23F",title:"Where an e\u2011commerce store was losing sales on mobile"};</script>
+<script src="../assets/motion/case-motion.js"></script>
+<script>window.TOC_CFG={accent:"#FF5A36",bg:"#FFFFFF",shadow:"4px 4px 0 #111111"};</script>
+<script src="../assets/motion/toc.js"></script>
+<script src="../assets/i18n/lang.js"></script>
+</body>
+</html>

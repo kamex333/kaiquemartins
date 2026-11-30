@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-commerce de acessórios · Estudo de caso</title>
+<title>E-commerce de acessórios · Estudo de caso · Kaique Martins</title>
 <meta name="description" content="Estudo de caso de um e-commerce de acessórios para celular: GA4, Clarity, teste de uso e heurísticas para achar onde a compra travava, e dois handoffs, um para o carrinho e outro para a recuperação de senha.">
 <meta property="og:title" content="E-commerce de acessórios · Estudo de caso · Kaique Martins">
 <meta property="og:description" content="Projeto freelance real: onde um e-commerce de acessórios perdia vendas no celular e o que eu propus.">
@@ -251,13 +251,19 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
 <link rel="stylesheet" href="assets/motion/case-motion.css">
 <link rel="stylesheet" href="assets/motion/next-case.css">
 <link rel="stylesheet" href="assets/motion/toc.css">
+<link rel="alternate" hreflang="pt-BR" href="https://kamex333.github.io/kaiquemartins/ecommerce.html">
+<link rel="alternate" hreflang="en" href="https://kamex333.github.io/kaiquemartins/en/ecommerce.html">
+<link rel="stylesheet" href="assets/i18n/lang.css">
 </head>
 <body>
 <div class="wrap">
   <nav class="topbar" aria-label="Navegação">
     <a href="index.html"><span aria-hidden="true">←</span> Todos os projetos</a>
     <a class="brand" href="index.html">kaique<span>.</span>martins</a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <span class="tag" style="background:var(--sun)">Case 02</span>
+    <div class="lang" style="--lang-border:2px solid #111111" role="group" aria-label="Idioma / Language"><a href="ecommerce.html" hreflang="pt-BR" lang="pt-BR" aria-current="true" title="Português">PT</a><a href="en/ecommerce.html" hreflang="en" lang="en" title="English">EN</a></div>
+    </div>
   </nav>
 
   <header class="hero">
@@ -290,8 +296,8 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     </div>
     <div class="box" style="background:var(--sun)">
       <span class="lbl">O QUE EU FIZ</span>
-      <p class="big">Dois handoffs, um pra cada bloqueio.</p>
-      <p class="s" style="color:var(--text)"><b>Carrinho:</b> separei "Comprar" de "Adicionar ao carrinho" e criei um carrinho lateral que mostra o que entrou, sem a pessoa sair da página.</p>
+      <p class="big">Dois handoffs, um para cada bloqueio.</p>
+      <p class="s" style="color:var(--text)"><b>Carrinho:</b> separei “Comprar” de “Adicionar ao carrinho” e criei um carrinho lateral que mostra o que entrou, sem a pessoa sair da página.</p>
       <p class="s" style="color:var(--text)"><b>Senha:</b> desenhei uma recuperação que diz o próximo passo depois de pedir o link e leva a pessoa de volta à compra.</p>
     </div>
   </section>
@@ -301,8 +307,8 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     <div class="head">
       <span class="num">01 · Contexto e pesquisa</span>
       <h2 id="c1">Antes de redesenhar, fui entender onde a compra travava</h2>
-      <p>O pedido era aberto: achar os maiores problemas do site. O líder de e-commerce já tinha um palpite. Pra ele, as pessoas não achavam o botão do carrinho no topo da página.</p>
-      <p>Meus 10 anos com investimentos me ensinaram a entender um problema pelos dados antes de decidir o que fazer. Aqui, o ponto de partida foi o funil de compra. Usei quatro fontes, cada uma pra responder uma coisa.</p>
+      <p>O pedido era aberto: achar os maiores problemas do site. O líder de e-commerce já tinha um palpite. Para ele, as pessoas não achavam o botão do carrinho no topo da página.</p>
+      <p>Meus 10 anos com investimentos me ensinaram a entender um problema pelos dados antes de decidir o que fazer. Aqui, o ponto de partida foi o funil de compra. Usei quatro fontes, cada uma para responder uma coisa.</p>
     </div>
     <div class="grid">
       <div class="box src">
@@ -313,7 +319,7 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
       <div class="box src">
         <span class="q" style="color:var(--cobalt)">Clarity · calor e gravações</span>
         <p class="ask">O que as pessoas tentam fazer e não conseguem?</p>
-        <p class="ans">Muitos toques em coisas que não respondem, e uma perda grande logo depois de "Finalizar compra", no login.</p>
+        <p class="ans">Muitos toques em coisas que não respondem, e uma perda grande logo depois de “Finalizar compra”, no login.</p>
       </div>
       <div class="box src">
         <span class="q" style="color:var(--cobalt)">Teste de uso · 7 pessoas</span>
@@ -341,10 +347,10 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
       <div class="box ut-tasks">
         <span class="q">As 6 tarefas</span>
         <ol>
-          <li>Seu celular é um iPhone 17 Pro Max e você quer uma capa azul pra ele.</li>
+          <li>Seu celular é um iPhone 17 Pro Max e você quer uma capa azul para ele.</li>
           <li>Aproveite a mesma compra e leve também um carregador portátil.</li>
           <li>Antes de pagar, confira quanto vai dar tudo e siga com a compra.</li>
-          <li>Pra continuar, use a sua conta. Se não tiver uma, crie.</li>
+          <li>Para continuar, use a sua conta. Se não tiver uma, crie.</li>
           <li>Se não lembrar a senha, dê um jeito de voltar a acessar a conta.</li>
           <li>Confira se está tudo certo e finalize o pedido.</li>
         </ol>
@@ -352,10 +358,10 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     </div>
     <div class="box funnel hits">
       <span class="t">Onde as pessoas travaram no teste</span>
-      <div class="hit"><p class="hit-l"><span class="k">Achou que "Comprar" ia direto pro pagamento</span><span>Por isso não juntava mais itens no carrinho.</span></p><div class="track"><div class="fill" style="width:71.4%"></div></div><b class="hit-n">5 de 7</b></div>
-      <div class="hit"><p class="hit-l"><span class="k">Não achou o carrinho depois de adicionar</span><span>Foi pro pagamento sem ver o total.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 de 7</b></div>
-      <div class="hit"><p class="hit-l"><span class="k">Travou ao recuperar a senha</span><span>O e-mail caiu no lixo eletrônico, e ir pro e-mail e voltar pro site confundia.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 de 7</b></div>
-      <p>É um teste qualitativo, feito pra achar problemas. Por isso mostro quantas pessoas travaram, e não porcentagem.</p>
+      <div class="hit"><p class="hit-l"><span class="k">Achou que “Comprar” ia direto para o pagamento</span><span>Por isso não juntava mais itens no carrinho.</span></p><div class="track"><div class="fill" style="width:71.4%"></div></div><b class="hit-n">5 de 7</b></div>
+      <div class="hit"><p class="hit-l"><span class="k">Não achou o carrinho depois de adicionar</span><span>Foi para o pagamento sem ver o total.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 de 7</b></div>
+      <div class="hit"><p class="hit-l"><span class="k">Travou ao recuperar a senha</span><span>O e-mail caiu no lixo eletrônico, e ir para o e-mail e voltar para o site confundia.</span></p><div class="track"><div class="fill" style="width:57.1%"></div></div><b class="hit-n">4 de 7</b></div>
+      <p>É um teste qualitativo, feito para achar problemas. Por isso mostro quantas pessoas travaram, e não porcentagem.</p>
     </div>
   </section>
 
@@ -371,12 +377,12 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
       <span class="t">Sessões com produto no carrinho que não começaram o pagamento</span>
       <div class="bar"><span>Celular</span><div class="track"><div class="fill" style="width:51%"></div></div><b>51%</b></div>
       <div class="bar"><span>Computador</span><div class="track"><div class="fill gray" style="width:38%"></div></div><b>38%</b></div>
-      <p>No Clarity, 98 sessões tocaram em "Finalizar compra", mas só 63 chegaram no pagamento. O que tinha no meio era o login. <span class="mono" style="font-size:12px">Fonte: GA4 e Clarity</span></p>
+      <p>No Clarity, 98 sessões tocaram em “Finalizar compra”, mas só 63 chegaram ao pagamento. O que havia no meio era o login. <span class="mono" style="font-size:12px">Fonte: GA4 e Clarity</span></p>
     </div>
 
     <div class="stats four">
       <div class="box stat blue"><b>2,2×</b><p>Quem passa pelo login converte mais que o dobro da média do site. 2,86% contra 1,32%.</p><small>CLARITY · 30 DIAS</small></div>
-      <div class="box stat yellow"><b>48%</b><p>de quem chega no login são usuários recorrentes, que já tinham visitado a loja antes.</p><small>CLARITY · 451 USUÁRIOS</small></div>
+      <div class="box stat yellow"><b>48%</b><p>de quem chega ao login são usuários recorrentes, que já tinham visitado a loja antes.</p><small>CLARITY · 451 USUÁRIOS</small></div>
       <div class="box stat"><b style="color:var(--tomato)">24%</b><p>das sessões no login tinham toques em algo que não respondia. No site todo, 3,2%.</p><small>CLARITY · 734 SESSÕES</small></div>
       <div class="box stat"><b>3,3×</b><p>O evento de pagamento disparava 3,3 vezes por checkout. Sem corrigir isso, nenhum antes e depois seria confiável.</p><small>GA4 · AUDITORIA</small></div>
     </div>
@@ -391,15 +397,15 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     <div class="head">
       <span class="num">03 · Prioridade</span>
       <h2 id="c3">Achei 16 problemas. Escolhi 2.</h2>
-      <p>Tentar resolver tudo de uma vez era o jeito mais rápido de não aprovar nada. Então fiz três perguntas pra cada achado.</p>
+      <p>Tentar resolver tudo de uma vez era o jeito mais rápido de não aprovar nada. Então fiz três perguntas para cada achado.</p>
     </div>
     <div class="grid qs">
       <div class="box card"><span class="q">PERGUNTA 1</span><h3>Quão grave é?</h3><p>Escala de Nielsen, de 1 a 4. Impede a compra, atrapalha muito ou só incomoda.</p></div>
       <div class="box card"><span class="q">PERGUNTA 2</span><h3>Quem sofre com isso?</h3><p>Um problema no caminho de quem já está comprando custa mais do que um problema na vitrine.</p></div>
-      <div class="box card"><span class="q">PERGUNTA 3</span><h3>Dá pra mudar?</h3><p>As telas de login são da plataforma de e-commerce, não da loja. Isso mudava o tipo de entrega.</p></div>
+      <div class="box card"><span class="q">PERGUNTA 3</span><h3>Dá para mudar?</h3><p>As telas de login são da plataforma de e-commerce, não da loja. Isso mudava o tipo de entrega.</p></div>
     </div>
     <div class="prose">
-      <p>Os dois focos foram o carrinho e a recuperação de senha, os dois com severidade 4. Garantia, ficha técnica, avaliações e lista de desejos ficaram anotados pra uma próxima rodada.</p>
+      <p>Os dois focos foram o carrinho e a recuperação de senha, ambos com severidade 4. Garantia, ficha técnica, avaliações e lista de desejos ficaram anotados para uma próxima rodada.</p>
     </div>
   </section>
 
@@ -408,28 +414,28 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     <div class="head">
       <span class="num">04 · Handoff 01 · Carrinho</span>
       <h2 id="c4">Fazer o carrinho aparecer na hora certa</h2>
-      <p>Não era só o ícone. A página tinha dois botões "Comprar". O da página do produto até adicionava, mas o carrinho não abria e parecia que ia direto pro pagamento, então ninguém juntava mais itens. E o aviso de produto adicionado cobria a sacola.</p>
+      <p>Não era só o ícone. A página tinha dois botões “Comprar”. O da página do produto até adicionava, mas o carrinho não abria e parecia que ia direto para o pagamento, então ninguém juntava mais itens. E o aviso de produto adicionado cobria a sacola.</p>
     </div>
 
     <div class="gallery" tabindex="0" aria-label="Telas do handoff do carrinho">
-      <figure><img src="assets/ecommerce/pdp.png?v=2" alt="Página de produto com Comprar e Adicionar ao carrinho" width="430" height="1300"><figcaption><b>Produto</b><br>"Comprar" vai pro pagamento. "Adicionar ao carrinho" abre o carrinho.</figcaption></figure>
-      <figure><img src="assets/ecommerce/adicionado.png?v=2" alt="Carrinho lateral com um item, numerado com as mudanças do handoff" width="430" height="932"><figcaption><b>Carrinho lateral</b><br>Aviso, resumo e "Finalizar compra" antes das recomendações.</figcaption></figure>
+      <figure><img src="assets/ecommerce/pdp.png?v=2" alt="Página de produto com Comprar e Adicionar ao carrinho" width="430" height="1300"><figcaption><b>Produto</b><br>“Comprar” vai para o pagamento. “Adicionar ao carrinho” abre o carrinho.</figcaption></figure>
+      <figure><img src="assets/ecommerce/adicionado.png?v=2" alt="Carrinho lateral com um item, numerado com as mudanças do handoff" width="430" height="932"><figcaption><b>Carrinho lateral</b><br>Aviso, resumo e “Finalizar compra” antes das recomendações.</figcaption></figure>
       <figure><img src="assets/ecommerce/dois-itens.png?v=2" alt="Carrinho lateral com capa e película" width="430" height="932"><figcaption><b>Dois itens</b><br>Capa e película juntas, sem sair da página.</figcaption></figure>
-      <figure><img src="assets/ecommerce/vazio.png" alt="Carrinho lateral vazio com Ver novidades e Escolher meu aparelho" width="430" height="932"><figcaption><b>Vazio</b><br>Em vez de uma tela em branco, dois caminhos pra continuar.</figcaption></figure>
-      <figure class="wide"><img src="assets/ecommerce/home-cards.png?v=2" alt="Vitrine da home com Ver opções, Comprar e o botão da sacola" width="430" height="400"><figcaption><b>Vitrine</b><br>Produto com variação mostra "Ver opções". Sem variação, "Comprar" e a sacola.</figcaption></figure>
+      <figure><img src="assets/ecommerce/vazio.png" alt="Carrinho lateral vazio com Ver novidades e Escolher meu aparelho" width="430" height="932"><figcaption><b>Vazio</b><br>Em vez de uma tela em branco, dois caminhos para continuar.</figcaption></figure>
+      <figure class="wide"><img src="assets/ecommerce/home-cards.png?v=2" alt="Vitrine da home com Ver opções, Comprar e o botão da sacola" width="430" height="400"><figcaption><b>Vitrine</b><br>Produto com variação mostra “Ver opções”. Sem variação, “Comprar” e a sacola.</figcaption></figure>
     </div>
     <p class="hint">Telas do Figma, no celular. A marca foi ocultada por confidencialidade.</p>
 
     <div class="grid">
-      <div class="box card"><span class="from">Veio do teste de uso</span><h3>Dois caminhos claros</h3><p>"Comprar" continua sendo o botão principal. "Adicionar ao carrinho" fica logo abaixo, pra quem quer levar capa e película juntas.</p></div>
-      <div class="box card"><span class="from">Veio da heurística</span><h3>Carrinho lateral, não outra página</h3><p>Escolhi o carrinho lateral pra pessoa continuar na mesma página de produtos. Assim ela não precisa voltar e se localizar de novo a cada item que adiciona.</p></div>
-      <div class="box card"><span class="from">Veio do palpite do cliente</span><h3>Sacola azul e contador</h3><p>O mesmo símbolo no site todo, na cor de ação. O contador só aparece quando tem item.</p></div>
-      <div class="box card"><span class="from">Veio do catálogo</span><h3>Cada vitrine com a regra certa</h3><p>Com cor ou modelo, "Ver opções". Sem variação, "Comprar" e a sacola. Assim ninguém leva a capa do celular errado.</p></div>
+      <div class="box card"><span class="from">Veio do teste de uso</span><h3>Dois caminhos claros</h3><p>“Comprar” continua sendo o botão principal. “Adicionar ao carrinho” fica logo abaixo, para quem quer levar capa e película juntas.</p></div>
+      <div class="box card"><span class="from">Veio da heurística</span><h3>Carrinho lateral, não outra página</h3><p>Escolhi o carrinho lateral para a pessoa continuar na mesma página de produtos. Assim ela não precisa voltar e se localizar de novo a cada item que adiciona.</p></div>
+      <div class="box card"><span class="from">Veio do palpite do cliente</span><h3>Sacola azul e contador</h3><p>O mesmo símbolo no site todo, na cor de ação. O contador só aparece quando há itens no carrinho.</p></div>
+      <div class="box card"><span class="from">Veio do catálogo</span><h3>Cada vitrine com a regra certa</h3><p>Com cor ou modelo, “Ver opções”. Sem variação, “Comprar” e a sacola. Assim ninguém leva a capa do celular errado.</p></div>
     </div>
 
     <div class="grid two scope">
-      <div class="box card in"><span class="lbl">Entrou no handoff</span><ul><li>"Adicionar ao carrinho" e "Comprar" na página de produto</li><li>Carrinho lateral com os estados de adicionado, dois itens, vazio e erro</li><li>Sacola e contador no topo e nas vitrines</li><li>Eventos do GA4 pra comparar antes e depois</li></ul></div>
-      <div class="box card out"><span class="lbl" style="color:var(--soft)">Ficou pra depois, de propósito</span><ul><li>Selo de garantia por categoria</li><li>Bloco de destaques na ficha do produto</li><li>Cabeçalho novo no computador</li></ul><p style="margin-top:6px">Cheguei a desenhar esses itens. Tirei porque muita mudança junta dificulta a aprovação e não deixa saber o que mexeu na conversão.</p></div>
+      <div class="box card in"><span class="lbl">Entrou no handoff</span><ul><li>“Adicionar ao carrinho” e “Comprar” na página de produto</li><li>Carrinho lateral com os estados de adicionado, dois itens, vazio e erro</li><li>Sacola e contador no topo e nas vitrines</li><li>Eventos do GA4 para comparar antes e depois</li></ul></div>
+      <div class="box card out"><span class="lbl" style="color:var(--soft)">Ficou para depois, de propósito</span><ul><li>Selo de garantia por categoria</li><li>Bloco de destaques na ficha do produto</li><li>Cabeçalho novo no computador</li></ul><p style="margin-top:6px">Cheguei a desenhar esses itens. Tirei porque muita mudança junta dificulta a aprovação e não deixa saber o que mexeu na conversão.</p></div>
     </div>
   </section>
 
@@ -444,27 +450,27 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
     <div class="split">
       <figure class="figure">
         <img src="assets/ecommerce/k6-recuperar-senha.jpg" alt="Gravação do teste no iPhone: tela de login com o link de recuperar senha em texto pequeno" width="384" height="848">
-        <figcaption>Refiz no meu iPhone o caminho em que 4 das 7 pessoas travaram, 1 min 16 s. Dados pessoais e marca ocultados.</figcaption>
+        <figcaption>Refiz no meu iPhone o caminho em que 4 das 7 pessoas travaram (1 min 16 s). Dados pessoais e marca ocultados.</figcaption>
       </figure>
       <div style="display:flex;flex-direction:column;gap:20px">
         <h3 style="font-size:26px">O que a gravação mostrou</h3>
         <div class="box finding"><span class="sev s4">Severidade 4</span><h3>Depois de enviar, nenhum próximo passo</h3><p>Aparece um aviso verde e a pessoa continua na mesma tela, sem saber se espera, abre o e-mail ou tenta de novo.</p></div>
         <div class="box finding"><span class="sev s4">Severidade 4</span><h3>O e-mail cai no lixo eletrônico</h3><p>No Outlook, o e-mail de senha foi parar no lixo junto com os e-mails de ofertas.</p></div>
-        <div class="box finding"><span class="sev s3">Severidade 3</span><h3>"hotmail.vom" passa sem aviso</h3><p>Um erro de digitação no domínio é aceito, e a pessoa fica esperando um e-mail que nunca vai chegar.</p></div>
-        <p style="color:var(--muted);font-size:16px;line-height:1.55">Numa gravação do Clarity, uma pessoa tentou entrar duas vezes, não conseguiu e criou um cadastro novo no meio do checkout. Aí a loja perde o histórico de quem já comprava.</p>
+        <div class="box finding"><span class="sev s3">Severidade 3</span><h3>“hotmail.vom” passa sem aviso</h3><p>Um erro de digitação no domínio é aceito, e a pessoa fica esperando um e-mail que nunca vai chegar.</p></div>
+        <p style="color:var(--muted);font-size:16px;line-height:1.55">Numa gravação do Clarity, uma pessoa tentou entrar duas vezes, não conseguiu e criou um cadastro novo no meio do checkout. Com isso, a loja perde o histórico de quem já comprava.</p>
       </div>
     </div>
 
     <figure class="figure">
       <div class="scroll-x"><img src="assets/ecommerce/login-fluxo-mobile.jpg" alt="Seis telas do fluxo proposto no celular: login, recuperar senha ou e-mail, confira seu e-mail, nova senha, senha alterada e link vencido" width="2180" height="703"></div>
-      <figcaption>Fluxo proposto no celular, 390 px. "Confira seu e-mail" e "Este link não vale mais" são telas novas. No celular, arraste pro lado.</figcaption>
+      <figcaption>Fluxo proposto no celular, 390 px. “Confira seu e-mail” e “Este link não vale mais” são telas novas. No celular, arraste para o lado.</figcaption>
     </figure>
 
     <div class="grid">
-      <div class="box card"><span class="from">Veio da gravação</span><h3>Uma tela de próximo passo</h3><p>O e-mail aparece mascarado pra conferir, com "Reenviar link" e contador, "Corrigir e-mail" e o lembrete de olhar o lixo eletrônico.</p></div>
+      <div class="box card"><span class="from">Veio da gravação</span><h3>Uma tela de próximo passo</h3><p>O e-mail aparece mascarado para conferir, com “Reenviar link” e contador, “Corrigir e-mail” e o lembrete de olhar o lixo eletrônico.</p></div>
       <div class="box card"><span class="from">Veio do orçamento</span><h3>Link por e-mail, código como plano B</h3><p>SMS e WhatsApp têm custo por envio. Preferi um plano principal sem custo extra, com o link que a plataforma já oferece.</p></div>
-      <div class="box card"><span class="from">Veio do funil</span><h3>Voltar pro carrinho</h3><p>Depois de criar a senha nova, a pessoa já entra na conta e volta pra onde estava. É aqui que os dois handoffs se conectam.</p></div>
-      <div class="box card"><span class="from">Veio da plataforma</span><h3>Pedidos em forma de pergunta</h3><p>Pra cada pedido, a plataforma responde se já dá pra configurar, se precisa de customização ou se não é possível.</p></div>
+      <div class="box card"><span class="from">Veio do funil</span><h3>Voltar para o carrinho</h3><p>Depois de criar a senha nova, a pessoa já entra na conta e volta para onde estava. É aqui que os dois handoffs se conectam.</p></div>
+      <div class="box card"><span class="from">Veio da plataforma</span><h3>Pedidos em forma de pergunta</h3><p>Para cada pedido, a plataforma responde se já dá para configurar, se precisa de customização ou se não é possível.</p></div>
     </div>
 
     <figure class="figure">
@@ -477,21 +483,21 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
   <section class="chapter" aria-labelledby="c6">
     <div class="head">
       <span class="num">06 · Entrega</span>
-      <h2 id="c6">Um handoff que dá pra entender sem reunião</h2>
+      <h2 id="c6">Um handoff que dá para entender sem reunião</h2>
       <p>Quem implementa não estava nas minhas conversas com o cliente. Então cada regra precisava estar escrita, e no lugar onde o desenvolvedor vai procurar.</p>
     </div>
     <div class="handoff-grid">
       <div class="note">
         <h3>O que mudou nesta tela</h3>
         <ol>
-          <li><span>1</span>"Adicionar ao carrinho" abaixo de "Comprar", com contorno azul. Abre o carrinho lateral.</li>
-          <li><span>2</span>Barra fixa com preço, sacola e "Comprar". A sacola faz o mesmo que o botão 1.</li>
+          <li><span>1</span>“Adicionar ao carrinho” abaixo de “Comprar”, com contorno azul. Abre o carrinho lateral.</li>
+          <li><span>2</span>Barra fixa com preço, sacola e “Comprar”. A sacola faz o mesmo que o botão 1.</li>
           <li><span>3</span>Sacola azul no topo, com contador que some quando o carrinho está vazio.</li>
         </ol>
       </div>
       <div style="display:flex;flex-direction:column;gap:20px">
         <p style="font-size:18px;line-height:1.6;color:var(--text)">No Figma, cada tela ganhou um cartão amarelo ao lado, só com o que mudou, e bolinhas numeradas em cima dos elementos. As mesmas regras ficaram nas anotações do Dev Mode e num documento à parte.</p>
-        <p style="font-size:18px;line-height:1.6;color:var(--text)">No GA4, pedi um evento novo pra saber quando o carrinho abre, a origem de cada clique em comprar e a correção do evento de pagamento que contava em dobro.</p>
+        <p style="font-size:18px;line-height:1.6;color:var(--text)">No GA4, pedi um evento novo para saber quando o carrinho abre, a origem de cada clique em comprar e a correção do evento de pagamento que contava em dobro.</p>
         <div class="contents"><span class="tag">Componentes</span><span class="tag">Tokens</span><span class="tag">Responsivo</span><span class="tag">Estados</span><span class="tag">Acessibilidade</span><span class="tag">Critérios de aceite</span><span class="tag">Eventos do GA4</span></div>
       </div>
     </div>
@@ -501,12 +507,12 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
   <section class="chapter" aria-labelledby="c7">
     <div class="head">
       <span class="num">07 · Onde o projeto está</span>
-      <h2 id="c7">Em delivery, com as métricas definidas</h2>
-      <p>Os dois handoffs foram entregues em novembro de 2026 e estão em implementação pelo time de desenvolvimento. A medição acontece depois que as mudanças forem ao ar. A linha de base e os indicadores já ficaram definidos antes do lançamento.</p>
+      <h2 id="c7">Em implementação, com as métricas já definidas</h2>
+      <p>Os dois handoffs foram entregues em novembro de 2026 e estão em implementação pelo time de desenvolvimento. A medição acontecerá depois que as mudanças forem ao ar, mas a linha de base e os indicadores foram definidos antes do lançamento.</p>
     </div>
     <div class="box quote-in">
       <span class="lbl mono" style="font-size:12px;font-weight:700">COMO A PROPOSTA FOI RECEBIDA</span>
-      <p>O time recebeu a proposta muito bem. O que mais chamou atenção foi o dado de que quem passa pelo login converte o dobro.</p>
+      <p>O time recebeu a proposta muito bem. O que mais chamou a atenção foi o dado de que quem passa pelo login converte mais que o dobro.</p>
     </div>
     <div class="tbl">
       <table>
@@ -541,7 +547,7 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
   <section class="chapter" aria-labelledby="c9">
     <div class="head">
       <span class="num">08 · O que eu levo</span>
-      <h2 id="c9">O que esse projeto me ensinou</h2>
+      <h2 id="c9">O que este projeto me ensinou</h2>
       <p>Foi meu primeiro projeto com um cliente, trabalhando com os dados da loja e uma plataforma que eu não controlava.</p>
     </div>
     <div class="grid">
@@ -563,9 +569,9 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
 </a>
 </div>
   <footer class="box end">
-    <p>Quer conversar sobre esse case? Vou gostar.</p>
+    <p>Quer conversar sobre este case? Vou gostar de trocar ideias.</p>
     <div class="btns">
-      <a class="pillbtn y" href="mailto:kaiquechavess@hotmail.com">Me manda um e-mail →</a>
+      <a class="pillbtn y" href="mailto:kaiquechavess@hotmail.com">Envie um e-mail →</a>
       <a class="pillbtn" href="https://www.linkedin.com/in/kaique-martinss" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="pillbtn" href="index.html">Ver outros projetos</a>
     </div>
@@ -575,5 +581,6 @@ td code{font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--cob
 <script src="assets/motion/case-motion.js"></script>
 <script>window.TOC_CFG={accent:"#FF5A36",bg:"#FFFFFF",shadow:"4px 4px 0 #111111"};</script>
 <script src="assets/motion/toc.js"></script>
+<script src="assets/i18n/lang.js"></script>
 </body>
 </html>
